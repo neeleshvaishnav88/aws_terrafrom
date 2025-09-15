@@ -32,29 +32,3 @@ resource "aws_route_table_association" "prod_crta_public_subnet_1" {
   route_table_id = aws_route_table.prod_public_rt.id
 }
 
-resource "aws_security_group" "ssh_allowed" {
-  vpc_id = aws_vpc.prod_vpc.id
-
-  egress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  ingress {
-    from_port   = 22
-    to_port     = 22
-    protocol    = "tcp"
-    cidr_blocks = [var.allowed_ssh_cidr]
-  }
-
-  ingress {
-    from_port   = 80
-    to_port     = 80
-    protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
-
-  tags = { Name = "ssh-allowed" }
-}
